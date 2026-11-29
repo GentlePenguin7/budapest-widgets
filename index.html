@@ -1,13 +1,411 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#293f35"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><title>Budapest &amp; Bad Decisions</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous"><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><div class="brand"><span class="stamp">B&amp;B</span><div><strong>Budapest.</strong><small>THE GOOD, THE BAD &amp; THE HUNGARY</small></div></div><button id="settings" class="iconbtn" aria-label="Settings">⚙</button></header>
-<main>
-<section id="explore" class="screen"><div class="intro"><div class="eyebrow">THE FIELD GUIDE · 01</div><h1>Let's get lost<span>.</span></h1><p>Two friends. One city. Questionable decisions.</p></div><div class="searchbar"><input id="search" type="search" placeholder="Find a place…" aria-label="Search places"><button id="add" class="primary" aria-label="Add a place">＋ Add</button></div><div class="chips" id="filters"></div><div class="mapwrap"><div id="map" aria-label="Map of Budapest"></div><div class="mapcontrols"><button id="locate" title="My location">◎ <span>Locate</span></button><button id="fit" title="Show all results">⌗</button></div></div><div id="mapstatus" class="fine" aria-live="polite">Approximate locations · OpenStreetMap</div><div class="sectionhead"><h2>What's around?</h2><small id="count"></small></div><div id="places" class="list"></div></section>
-<section id="saved" class="screen" hidden><div class="intro"><div class="eyebrow">THE BUCKET LIST · 02</div><h1>Worth a detour<span>.</span></h1><p>All the places you want to remember.</p></div><div class="chips" id="savedfilters"></div><div id="savedlist" class="list"></div></section>
-<section id="plan" class="screen" hidden><div class="intro"><div class="eyebrow">THE PLAN · 03</div><h1>Loose plans<span>.</span></h1><p>Make an itinerary. Change your mind whenever.</p></div><div class="panel"><label for="day">Day</label><select id="day"></select><label for="planplace">Add a place</label><div class="inline"><select id="planplace"></select><button class="primary" id="planadd">Add</button></div><label for="daynote">Day notes</label><textarea id="daynote" placeholder="Morning, afternoon, reservations…" rows="3"></textarea><button id="newday">＋ Add another day</button></div><div id="planlist" class="list"></div></section>
-<section id="tools" class="screen" hidden><div class="intro"><div class="eyebrow">THE SURVIVAL KIT · 04</div><h1>Good to know<span>.</span></h1><p>Make fewer decisions. Do less maths.</p></div><div class="toolgrid"><article class="panel"><div class="eyebrow">THE NEXT BAD DECISION</div><h2>Surprise me.</h2><label for="mood">Pick a mood</label><select id="mood"></select><label class="check"><input type="checkbox" id="onlypending" checked> Skip visited places</label><div class="result" id="pick">Where to next?</div><button class="primary wide" id="roll">🎲 Roll the dice</button></article><article class="panel"><div class="eyebrow">HUNGARIAN MONEY MATHS</div><h2>Convert HUF.</h2><label for="amount">Amount in HUF</label><input id="amount" type="number" inputmode="decimal" min="0" value="10000"><label for="rate">HUF per EUR (manual)</label><input id="rate" type="number" inputmode="decimal" min="0.01" step="any" value="400"><div class="result"><strong id="converted">—</strong><small id="split">—</small></div><small>Illustrative starting rate; enter the actual rate. <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-huf.en.html" target="_blank" rel="noopener">Check ECB ↗</a></small></article></div><article class="panel"><div class="eyebrow">SHARED EXPENSES · LOCAL TRACKER</div><h2>The damage.</h2><p class="fine">Equal split between two people. Not synced across phones.</p><form id="expenseform"><label for="expenseName">What was it?</label><input id="expenseName" required maxlength="100" placeholder="Dinner, taxi, coffees…"><div class="inline"><div><label for="expenseAmount">Amount (HUF)</label><input id="expenseAmount" type="number" min="1" step="1" required inputmode="numeric"></div><div><label for="payer">Paid by</label><select id="payer"><option value="0">Person 1</option><option value="1">Person 2</option></select></div></div><button class="primary wide">Add expense</button></form><div id="balance" class="result"></div><div id="expenses" class="list"></div></article></section>
-<section id="trip" class="screen" hidden><div class="intro"><div class="eyebrow">THE AFTERMATH · 05</div><h1>What a trip<span>.</span></h1><p>Memories, questionable choices and minor victories.</p></div><div class="stats"><div class="panel"><strong id="visitednum">0</strong><small>Places visited</small></div><div class="panel"><strong id="favnum">0</strong><small>On the wishlist</small></div></div><article class="panel"><h2>Trip achievements.</h2><div class="progress"><i id="progress"></i></div><p id="achcount" class="fine"></p><div id="achievements"></div></article><article class="panel"><h2>Dear Budapest…</h2><p class="fine">Your private local travel journal.</p><textarea id="journal" rows="6" placeholder="Things we shouldn't forget…"></textarea></article></section>
-</main><nav class="bottom" aria-label="Main navigation"><button data-tab="explore" aria-current="page"><span>⌖</span>Explore</button><button data-tab="saved"><span>♡</span>Wishlist</button><button data-tab="plan"><span>▦</span>Plan</button><button data-tab="tools"><span>✦</span>Tools</button><button data-tab="trip"><span>⚑</span>Our trip</button></nav>
-<dialog id="detail"><div class="dialoghead"><div class="eyebrow">FIELD NOTES</div><button class="iconbtn close" aria-label="Close">×</button></div><div id="detailbody"></div></dialog>
-<dialog id="adddialog"><div class="dialoghead"><h2>New discovery.</h2><button class="iconbtn close" aria-label="Close">×</button></div><form id="addform"><label for="newname">Name</label><input id="newname" required maxlength="120"><label for="newcat">Category</label><select id="newcat"></select><label for="newquery">Address or Google Maps search term</label><input id="newquery" maxlength="200" placeholder="Optional; defaults to name + Budapest"><div class="inline"><div><label for="newlat">Latitude (optional)</label><input id="newlat" type="number" step="any" min="-90" max="90"></div><div><label for="newlon">Longitude (optional)</label><input id="newlon" type="number" step="any" min="-180" max="180"></div></div><p class="fine">Without coordinates the place appears in lists, but not on the map. Or use “Pick on map”.</p><button type="button" id="pickcoords">⌖ Pick on map</button><button class="primary wide" type="submit">Save place locally</button></form></dialog>
-<dialog id="settingsdialog"><div class="dialoghead"><h2>Trip settings.</h2><button class="iconbtn close" aria-label="Close">×</button></div><p>Public guide, private local data. No accounts or sync.</p><div class="stack"><button id="install">Install / Add to home screen</button><button id="export">Export personal data (.json)</button><button id="importbutton">Import backup (.json)</button><input type="file" id="importfile" accept=".json,application/json" hidden><button id="clear" class="danger">Erase local trip data</button></div><p class="fine">Do not upload exports to GitHub. Map tiles require internet. Offline access to the app shell requires one successful online visit. Data may be cleared by the browser. Export before changing devices.</p><p class="fine" id="storagewarning"></p></dialog>
-<div id="toast" role="status" aria-live="polite"></div><script src="places.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Budapest">
+  <title>Budapest &amp; Bad Decisions</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Splash once per session, never with reduced motion.
+    try {
+      if (sessionStorage.getItem('bbd-splash') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-splash');
+      sessionStorage.setItem('bbd-splash', '1');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <span class="brand-mark splash-mark">B</span>
+      <p class="splash-title">Budapest<em>&amp; Bad Decisions</em></p>
+      <div class="splash-track">
+        <svg class="splash-tram" viewBox="-2 -7 50 23"><rect x="0" y="0" width="46" height="12" rx="3" fill="#FFC72C"/><rect x="0" y="8.5" width="46" height="3.5" rx="1.5" fill="#000" opacity=".18"/><g fill="#FFF1BF"><rect x="3" y="2.5" width="6" height="4.5" rx="1"/><rect x="11.5" y="2.5" width="6" height="4.5" rx="1"/><rect x="20" y="2.5" width="6" height="4.5" rx="1"/><rect x="28.5" y="2.5" width="6" height="4.5" rx="1"/><rect x="37" y="2.5" width="6" height="4.5" rx="1"/></g><path d="M20 0 L23 -5 L26 0" fill="none" stroke="#F6F3EC" stroke-width="1"/><circle cx="9" cy="13" r="1.8" fill="#F6F3EC"/><circle cx="37" cy="13" r="1.8" fill="#F6F3EC"/></svg>
+      </div>
+      <p class="splash-line" id="splashLine">Validating your tram ticket…</p>
+      <div class="ornament" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var lines = ['Validating your tram ticket…', 'Warming up the pálinka…', 'Counting forints…', 'Finding the ruin bar entrance…', 'Running a thermal bath…', 'Practising “egészségedre”…', 'Asking a local. They won’t chat.', 'Rolling the lángos dough…'];
+      var el = document.getElementById('splashLine');
+      if (el) el.textContent = lines[Math.floor(Math.random() * lines.length)];
+    })();
+  </script>
+  <header class="topbar">
+    <a class="brand" href="#today" aria-label="Budapest &amp; Bad Decisions, home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-text">Budapest <em>&amp; Bad Decisions</em></span>
+    </a>
+    <div class="top-actions">
+    <button class="icon-btn" id="openShare" aria-label="Sync with your friend">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>
+    </button>
+    <button class="icon-btn" id="openSettings" aria-label="Trip settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="today" class="screen" aria-label="Today">
+      <div id="banner" class="banner"></div>
+      <div id="todayHero" class="hero"></div>
+      <div id="todayWeather"></div>
+      <div id="todayHome"></div>
+      <div id="todayPlan"></div>
+      <div id="todayTip"></div>
+      <div class="quick-grid">
+        <button class="quick" data-go="explore" data-near><span aria-hidden="true">📍</span><strong>Near me</strong><small>What's around right now</small></button>
+        <button class="quick" data-go="kit" data-scroll="surprise"><span aria-hidden="true">🎲</span><strong>Surprise me</strong><small>Let fate decide</small></button>
+        <button class="quick" data-go="kit" data-scroll="tally"><span aria-hidden="true">🍷</span><strong>Drinks tally</strong><small>For science</small></button>
+        <button class="quick" data-go="kit" data-scroll="phrases"><span aria-hidden="true">🗣️</span><strong>Phrasebook</strong><small>Egészségedre!</small></button>
+        <button class="quick" data-go="kit" data-scroll="money"><span aria-hidden="true">💸</span><strong>Money maths</strong><small>Forint to euro</small></button>
+        <button class="quick" data-go="kit" data-scroll="goodToKnow"><span aria-hidden="true">📖</span><strong>Good to know</strong><small>Local tips, what to avoid</small></button>
+      </div>
+      <div id="todayProgress"></div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore" class="screen" aria-label="Explore" hidden>
+      <div class="screen-head">
+        <p class="kicker">The field guide</p>
+        <h1>Explore<span class="dot">.</span></h1>
+      </div>
+      <div class="search-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="Search places, dishes, vibes…" aria-label="Search places" autocomplete="off">
+        </div>
+        <button class="btn primary" data-action="add-place" aria-label="Add a place">＋ Add</button>
+      </div>
+      <div class="chips" id="catChips" role="toolbar" aria-label="Filter by category"></div>
+      <div class="map-card">
+        <div id="exploreMap" class="map" role="region" aria-label="Map of places"></div>
+        <div class="map-tools">
+          <button class="map-btn" id="locate" aria-label="Show my location">◎</button>
+          <button class="map-btn" id="fitAll" aria-label="Show all pins">⤢</button>
+        </div>
+      </div>
+      <div class="list-head">
+        <div class="seg" aria-label="Show">
+          <button data-show="all" aria-pressed="true">All</button>
+          <button data-show="saved" aria-pressed="false">♥ Saved</button>
+          <button data-show="todo" aria-pressed="false">To do</button>
+          <button data-show="visited" aria-pressed="false">Done</button>
+        </div>
+      </div>
+      <div class="chips wrap filter-row">
+        <button class="chip" id="openNow" aria-pressed="false">🟢 Open now</button>
+        <button class="chip" id="openLate" aria-pressed="false">🌙 Open late</button>
+        <button class="chip" id="sortNear" aria-pressed="false">📍 Nearest first</button>
+        <button class="chip" id="guideOnly" aria-pressed="false">📖 r/budapest picks</button>
+      </div>
+      <p class="fine" id="resultCount" aria-live="polite"></p>
+      <div id="placeList" class="place-list"></div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="plan" class="screen" aria-label="Plan" hidden>
+      <div class="screen-head">
+        <p class="kicker">Loose plans</p>
+        <h1>The plan<span class="dot">.</span></h1>
+      </div>
+      <div class="chips day-chips" id="dayChips" aria-label="Days"></div>
+      <div class="card day-card">
+        <div class="day-head">
+          <div>
+            <p class="kicker" id="dayKicker"></p>
+            <h2 id="dayTitle"></h2>
+          </div>
+          <a class="btn small" id="dayRoute" target="_blank" rel="noopener" hidden>Walk it ↗</a>
+        </div>
+        <div class="map-card slim"><div id="planMap" class="map" role="region" aria-label="Map of this day"></div></div>
+        <ol id="dayItems" class="stops"></ol>
+        <div class="add-row">
+          <label class="sr-only" for="dayAdd">Add a place to this day</label>
+          <select id="dayAdd"></select>
+          <button class="btn primary" id="dayAddBtn">Add</button>
+        </div>
+        <label class="field-label" for="dayNote">Notes for the day</label>
+        <textarea id="dayNote" rows="3" placeholder="Bookings, times, who's hungover…"></textarea>
+      </div>
+      <button class="btn ghost wide" id="addDay">＋ Add another day</button>
+    </section>
+
+    <!-- KIT -->
+    <section id="kit" class="screen" aria-label="Survival kit" hidden>
+      <div class="screen-head">
+        <p class="kicker">The survival kit</p>
+        <h1>Fewer decisions<span class="dot">.</span></h1>
+      </div>
+
+      <article class="card" id="surprise">
+        <p class="kicker">The next bad decision</p>
+        <h2>Surprise me.</h2>
+        <div class="chips wrap" id="moodChips" aria-label="Mood"></div>
+        <label class="check"><input type="checkbox" id="skipVisited" checked> Skip places we've done</label>
+        <label class="check"><input type="checkbox" id="skipClosed" checked> Skip places that are closed right now</label>
+        <label class="check"><input type="checkbox" id="preferNear"> Within walking distance (uses location)</label>
+        <div id="surpriseResult" class="surprise-result" aria-live="polite"><span class="big-emoji" aria-hidden="true">🎲</span><p>Where to next?</p></div>
+        <button class="btn primary wide" id="roll">Roll the dice</button>
+      </article>
+
+      <article class="card" id="tally">
+        <p class="kicker">For science</p>
+        <h2>The tally.</h2>
+        <p class="fine">Tap to log a drink. Tap a name's ↶ to undo their last one.</p>
+        <div id="tallyBody" class="tally"></div>
+      </article>
+
+      <article class="card" id="phrases">
+        <p class="kicker">Survival Hungarian</p>
+        <h2>Say it like a local.</h2>
+        <p class="fine">Stress always falls on the first syllable. Tap 🔊 to hear it.</p>
+        <div id="phraseBody"></div>
+      </article>
+
+      <article class="card" id="goodToKnow">
+        <p class="kicker">From the locals</p>
+        <h2>Good to know.</h2>
+        <p class="fine">Condensed from r/budapest’s <a href="https://www.reddit.com/r/budapest/wiki/index/guide-to-budapest/" target="_blank" rel="noopener">unnecessarily long guide to Budapest ↗</a>. Opinions are theirs.</p>
+        <div id="gtkBody"></div>
+      </article>
+
+      <article class="card" id="money">
+        <p class="kicker">Hungarian money maths</p>
+        <h2>Forint ⇄ euro.</h2>
+        <div class="convert">
+          <div class="field">
+            <label class="field-label" for="convAmount" id="convFromLabel">Forint</label>
+            <input id="convAmount" type="number" inputmode="decimal" min="0" step="any" value="10000">
+          </div>
+          <button class="icon-btn swap" id="convSwap" aria-label="Swap currencies">⇄</button>
+          <div class="field">
+            <span class="field-label" id="convToLabel">Euro</span>
+            <output id="convOut" class="conv-out" for="convAmount rate">€0.00</output>
+          </div>
+        </div>
+        <div class="chips wrap" id="convQuick"></div>
+        <p class="fine" id="convSplit"></p>
+        <label class="field-label" for="rate">Rate: forint per 1 euro (you set it)</label>
+        <div class="add-row">
+          <input id="rate" type="number" inputmode="decimal" min="1" step="any">
+          <a class="btn small ghost" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-huf.en.html" target="_blank" rel="noopener">ECB rate ↗</a>
+        </div>
+      </article>
+
+      <article class="card" id="expensesCard">
+        <p class="kicker">Shared expenses · this phone only</p>
+        <h2>The damage.</h2>
+        <div id="balance" class="balance"></div>
+        <form id="expenseForm" class="expense-form">
+          <label class="field-label" for="expWhat">What was it?</label>
+          <input id="expWhat" required maxlength="100" placeholder="Dinner, taxi, lángos…">
+          <div class="row3">
+            <div class="field">
+              <label class="field-label" for="expAmount">Amount</label>
+              <input id="expAmount" type="number" inputmode="decimal" min="0.01" step="any" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="expCur">In</label>
+              <select id="expCur"><option value="HUF">Ft</option><option value="EUR">€</option></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="expPayer">Paid by</label>
+              <select id="expPayer"></select>
+            </div>
+          </div>
+          <button class="btn primary wide">Add expense</button>
+        </form>
+        <ul id="expenseList" class="expense-list"></ul>
+      </article>
+    </section>
+
+    <!-- TRIP -->
+    <section id="trip" class="screen" aria-label="Our trip" hidden>
+      <div class="screen-head">
+        <p class="kicker">The aftermath</p>
+        <h1>What a trip<span class="dot">.</span></h1>
+        <div class="ornament" aria-hidden="true"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <article class="card">
+        <div class="ach-head">
+          <h2>Achievements.</h2>
+          <span id="achCount" class="fine"></span>
+        </div>
+        <div class="progress"><i id="achBar"></i></div>
+        <p class="fine">They unlock when you mark places as done. Or tap one to tick it by hand.</p>
+        <div id="achGrid" class="ach-grid"></div>
+      </article>
+      <article class="card">
+        <h2>Dear Budapest…</h2>
+        <p class="fine">A private journal, one page per day. It stays on this phone.</p>
+        <div id="journal"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button data-tab="today"><span aria-hidden="true">☀︎</span>Today</button>
+    <button data-tab="explore"><span aria-hidden="true">⌖</span>Explore</button>
+    <button data-tab="plan"><span aria-hidden="true">▦</span>Plan</button>
+    <button data-tab="kit"><span aria-hidden="true">✦</span>Kit</button>
+    <button data-tab="trip"><span aria-hidden="true">⚑</span>Trip</button>
+  </nav>
+
+  <!-- Place detail -->
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div id="sheetBody"></div>
+  </dialog>
+
+  <!-- Add place -->
+  <dialog id="addDialog" class="sheet" aria-labelledby="addTitle">
+    <div class="sheet-head">
+      <h2 id="addTitle">New discovery.</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <form id="addForm">
+      <label class="field-label" for="newName">Name</label>
+      <input id="newName" required maxlength="120" placeholder="That bar with the bathtub">
+      <label class="field-label" for="newCat">Category</label>
+      <select id="newCat"></select>
+      <label class="field-label" for="newQuery">Address or Google Maps search</label>
+      <input id="newQuery" maxlength="200" placeholder="Optional. Defaults to name + Budapest">
+      <label class="field-label" for="newDesc">Why it's here</label>
+      <textarea id="newDesc" maxlength="500" rows="2" placeholder="Optional"></textarea>
+      <div class="pick-row">
+        <button type="button" class="btn ghost" id="newPick">⌖ Pick on map</button>
+        <span class="fine" id="newCoords">No pin yet. It will still show in lists.</span>
+      </div>
+      <button class="btn primary wide" type="submit">Save on this phone</button>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settingsDialog" class="sheet tall" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">Trip settings.</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <p class="fine">Everything here is saved on this phone only. No accounts, no sync, nothing uploaded.</p>
+
+    <form id="tripForm" class="card flat">
+      <h3>Where we're staying</h3>
+      <label class="field-label" for="stayName">Accommodation</label>
+      <input id="stayName" maxlength="160" placeholder="Hotel or apartment">
+      <label class="field-label" for="stayAddress">Address</label>
+      <input id="stayAddress" maxlength="300" placeholder="Street, city">
+      <div class="row2">
+        <div class="field">
+          <label class="field-label" for="tripStart">Arrive</label>
+          <input id="tripStart" type="date">
+        </div>
+        <div class="field">
+          <label class="field-label" for="tripEnd">Leave</label>
+          <input id="tripEnd" type="date">
+        </div>
+      </div>
+      <div class="pick-row">
+        <button type="button" class="btn ghost" id="homePick">🏠 Pin home on map</button>
+        <span class="fine" id="homeCoords"></span>
+      </div>
+      <button class="btn primary wide" type="submit">Save trip details</button>
+    </form>
+
+    <form id="peopleForm" class="card flat">
+      <h3>Who's splitting the bill</h3>
+      <div class="row2">
+        <div class="field"><label class="field-label" for="person0">Person 1</label><input id="person0" maxlength="30"></div>
+        <div class="field"><label class="field-label" for="person1">Person 2</label><input id="person1" maxlength="30"></div>
+      </div>
+      <button class="btn wide" type="submit">Save names</button>
+    </form>
+
+    <div class="card flat">
+      <h3>Backups</h3>
+      <p class="fine">Import takes a full backup (replaces everything) or a trip-details file (fills in the trip only). Never upload these files to GitHub.</p>
+      <div class="stack">
+        <button class="btn primary" data-action="share">⇄ Sync with your friend</button>
+        <button class="btn" id="exportBtn">Export backup (.json)</button>
+        <button class="btn" id="importBtn">Import a file (.json)</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn" id="installBtn" hidden>Add to home screen</button>
+        <button class="btn danger" id="eraseBtn">Erase everything on this phone</button>
+      </div>
+      <p class="fine" id="installHint"></p>
+      <p class="fine warn" id="storageWarn" hidden>This browser isn't saving data (private mode?). Anything you enter will be lost.</p>
+    </div>
+    <p class="fine credits">Map © OpenStreetMap contributors. Venue info from public sources and Reddit threads, checked 29 Nov 2026. Prices and opening hours aren't live.</p>
+  </dialog>
+
+  <!-- Share with friend -->
+  <dialog id="shareDialog" class="sheet" aria-labelledby="shareTitle">
+    <div class="sheet-head">
+      <h2 id="shareTitle">Sync with your friend.</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <p class="fine">This makes a link with your data packed inside it. Your friend opens it and it merges into their app. Nothing goes through a server. Do it both ways to end up with the same data. Journals are never shared.</p>
+    <div id="shareNames" class="card flat" hidden>
+      <h3>First, who's who?</h3>
+      <p class="fine">Use the same order on both phones so the bill splits correctly.</p>
+      <div class="row2">
+        <div class="field"><label class="field-label" for="shareP0">Person 1</label><input id="shareP0" maxlength="30" placeholder="Name"></div>
+        <div class="field"><label class="field-label" for="shareP1">Person 2</label><input id="shareP1" maxlength="30" placeholder="Name"></div>
+      </div>
+    </div>
+    <fieldset class="share-sections" id="shareSections"><legend class="field-label">Include</legend></fieldset>
+    <button class="btn primary wide" id="shareSend">Send link</button>
+    <p class="fine">Send it in a private chat: anyone with the link can see what's in it.</p>
+  </dialog>
+
+  <!-- Receive from friend -->
+  <dialog id="receiveDialog" class="sheet" aria-labelledby="receiveTitle">
+    <div class="sheet-head">
+      <h2 id="receiveTitle">Incoming from your friend.</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div id="receiveBody"></div>
+    <fieldset class="share-sections" id="planMode">
+      <legend class="field-label">Their plan</legend>
+      <label class="check"><input type="radio" name="planMode" value="merge" checked> Merge: add their stops to mine</label>
+      <label class="check"><input type="radio" name="planMode" value="theirs"> Use theirs, replace mine</label>
+      <label class="check"><input type="radio" name="planMode" value="mine"> Keep mine</label>
+    </fieldset>
+    <button class="btn primary wide" id="receiveMerge">Merge into my app</button>
+    <button class="btn ghost wide" data-close>Not now</button>
+  </dialog>
+
+  <div id="pickBar" class="pick-bar" hidden>
+    <span>Tap the map to drop the pin</span>
+    <button class="btn small" id="pickCancel">Cancel</button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="celebrate" class="celebrate" popover="manual" role="status" aria-live="polite">
+    <div class="celebrate-card">
+      <span class="celebrate-emoji" aria-hidden="true"></span>
+      <p class="kicker">Achievement unlocked</p>
+      <h2></h2>
+      <p class="celebrate-sub fine"></p>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
