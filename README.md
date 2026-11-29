@@ -1,34 +1,12 @@
-# Budapest & Bad Decisions — Notion widgets
+# Budapest & Bad Decisions / v2
 
-Static HTML, no backend, no API keys, no analytics. Only public venue names, categories, approximate coordinates and search links. Private trip notes remain in Notion.
+## Deploy
+Upload the contents of this folder (not the folder or ZIP itself) to the root of the existing personal GitHub Pages repository. Replace index.html and keep the same Pages main / root settings. The four old widget HTML pages may remain; the new application does not need them. Do not upload private JSON backups or personal notes. No build or API key is required.
 
-## Preview
-Open index.html in a browser (internet required for Leaflet and OpenStreetMap). The other four HTML files display standalone widgets. GPS may require HTTPS and direct browser access.
+## Use
+Open the existing index.html URL. On iPhone use Safari > Share > Add to Home Screen. Android Chrome: menu > Install app / Add to Home screen. Settings includes a backup export/import and local reset. Each phone has its own local state; import replaces rather than merges. Existing v1 achievements and exchange rate are migrated if stored on the same origin. The guide starts with the 16 public places from v1, with approximate coordinates and generic descriptions. Added places are local, with optional coordinates; pins can be chosen on the map. Prices/hours are not live. Planner has three undated days initially; add days as needed. Expenses use an equal split and manual exchange rate, not a payment service.
 
-## Publish (personal GitHub account)
-1. Create a new public repository, e.g. `budapest-widgets`. Do not use a corporate organization or repository.
-2. Upload the five HTML files at the repository root. README.md is optional. No build needed.
-3. Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save.
-4. After Pages reports the actual URL, open it and test it. Example (replace YOUR-USERNAME):
-   - https://YOUR-USERNAME.github.io/budapest-widgets/
-   - https://YOUR-USERNAME.github.io/budapest-widgets/map.html
-   - https://YOUR-USERNAME.github.io/budapest-widgets/surprise.html
-   - https://YOUR-USERNAME.github.io/budapest-widgets/money.html
-   - https://YOUR-USERNAME.github.io/budapest-widgets/achievements.html
-5. In Notion type /embed, paste the published HTTPS URL, choose Embed link. Resize the frame. If Notion does not render it, add a bookmark/link and open directly in the browser.
+## Offline and privacy
+After a successful HTTPS online visit and service worker installation, the app shell and place list can work offline. Map tiles and Leaflet CDN are not cached by this service worker; map and directions need internet. GPS requires browser permission and reports straight-line distance, not walking routes. The public repo contains public venue data only. Notes, itinerary, expenses, journal and locally added places remain in browser storage unless exported. No server-side sync or accounts. Do not use the public repo for private trip details. Local data can be lost if the browser clears site data; export a private backup. Removing the site/repo will not erase browser storage, backups or clones; use Settings > Erase local trip data on both phones first.
 
-Suggested embed heights: map 850 px; surprise 420 px; money 500 px; achievements 650 px. Adjust for mobile.
-
-## Limits
-- No live sync to Notion; edit the `places` array in the HTML source to update it (all five files currently contain the same data). Do not publish private notes, bookings, identities or trip dates.
-- Parasztkonyha uses Október 6. utca 3; For Sale Pub uses Vámház körút 2. Both have multiple branches. Coordinates are approximate. Source links are stored with each record in the code; confirm venue before navigating.
-- Exchange rate is manual, initial 400 HUF/EUR is illustrative. Achievements and rate are local browser data; storage inside an iframe may be blocked or partitioned. No sync or accounts.
-- GPS depends on browser permission and Notion iframe restrictions; direct link is the fallback. GPS coordinates are not sent by this code to a backend; map tile requests may reveal the displayed area to the tile provider.
-- Map uses public OSM tiles, best effort, no offline prefetch. Attribution is shown. Leaflet loads from unpkg; both need internet.
-- GitHub Pages content is public even if the Notion page is private. noindex is not access control. Remove Pages and repository when finished; deletion cannot guarantee immediate removal of all third-party copies.
-
-Docs:
-https://www.notion.com/help/embed-and-connect-other-apps
-https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
-https://operations.osmfoundation.org/policies/tiles/
-https://leafletjs.com/
+Map attribution: OpenStreetMap contributors (https://www.openstreetmap.org/copyright). Leaflet 1.9.4 via unpkg. Public map tiles follow https://operations.osmfoundation.org/policies/tiles/; no bulk downloading. Venue coordinate sources are retained from v1 in places.js; not independently reverified for v2.
