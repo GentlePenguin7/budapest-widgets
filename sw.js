@@ -3,7 +3,7 @@
 // - Fonts and map tiles you've already looked at: cache first, kept for offline.
 // Bump VERSION whenever you deploy changes to the app files.
 
-const VERSION = 'v3.5.0';
+const VERSION = 'v3.5.1';
 const APP = `bbd-app-${VERSION}`;
 const RUNTIME = 'bbd-runtime';
 const MAX_RUNTIME = 600; // tiles + font files
