@@ -489,9 +489,9 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) { body::before { mix-blend-mode: screen; opacity: 0.035; } }
-main, .topbar, .tabbar { position: relative; z-index: 1; }
-.topbar { position: sticky; }
-.tabbar { position: fixed; }
+main { position: relative; z-index: 1; }
+.topbar { z-index: 900; }   /* stay above the content while scrolling */
+.tabbar { z-index: 950; }
 
 /* folk-flower ribbon (red / white / green + tram yellow) */
 .ornament {
@@ -681,3 +681,46 @@ main, .topbar, .tabbar { position: relative; z-index: 1; }
   .splash { display: none; }
   .sk-tram { transform: translateX(170px); }
 }
+
+/* =====================================================================
+   v3.4: Szisi's seal of approval
+   ===================================================================== */
+.place.is-szisi {
+  border: 1.5px solid color-mix(in srgb, var(--red) 45%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--yellow) 14%, var(--surface)) 0%, var(--surface) 55%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--red) 10%, transparent);
+}
+.szisi-stamp {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px;
+  color: var(--red); font: 800 0.68rem/1.2 var(--body); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.seal-sm { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25)); transform: rotate(-8deg); }
+.kicker .seal-sm { width: 22px; height: 22px; vertical-align: -6px; }
+.chip-seal { width: 22px; height: 22px; margin-left: -4px; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.2)); }
+.check .chip-seal { margin-left: 0; }
+.szisi-quote { display: block; margin-top: 4px; font: 500 0.92rem/1.4 var(--display); letter-spacing: -0.005em; color: var(--ink); }
+.szisi-quote em { font: 700 0.72rem/1 var(--body); font-style: normal; color: var(--red); white-space: nowrap; margin-left: 2px; }
+.szisi-quote em::before { content: '— '; }
+.chip.szisi-chip { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); color: var(--red); }
+.chip.szisi-chip[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* map */
+.pin.szisi { width: 36px; height: 36px; font-size: 16px; position: relative; box-shadow: 0 0 0 3px #FFC72C, 0 3px 10px rgb(0 0 0 / 0.35); }
+.pin-seal { position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)); }
+.pin-star {
+  position: absolute; top: -7px; right: -7px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center;
+  background: #D9412E; color: #fff; font: 800 10px/1 var(--body); font-style: normal; border: 1.5px solid #fff;
+}
+
+/* sheet */
+.szisi-box {
+  display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 18px;
+  background: color-mix(in srgb, var(--red) 8%, var(--surface)); border: 1.5px dashed color-mix(in srgb, var(--red) 50%, var(--line));
+}
+.seal { flex: none; width: 92px; height: 92px; transform: rotate(-8deg); filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.25)); animation: seal-in 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both; }
+@keyframes seal-in { from { transform: rotate(-40deg) scale(1.6); opacity: 0; } }
+.szisi-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.szisi-body .kicker { margin: 0; color: var(--red); }
+.szisi-body .fine::before { content: '— '; }
+.szisi-body .chip { align-self: flex-start; }
+.szisi-says { font: 600 1.08rem/1.4 var(--display); letter-spacing: -0.01em; }

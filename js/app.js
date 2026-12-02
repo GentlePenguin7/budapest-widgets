@@ -39,6 +39,7 @@ const ui = {
   openNow: false,
   openLate: false,
   guide: false,
+  szisi: false,
   heroFresh: true, // count the hero number up next time Today shows
   tipShift: 0,
   day: null, // selected plan day (null = pick a sensible default)
@@ -75,6 +76,11 @@ const walkText = (m) => `${fmtDistance(m)} · ${walkMinutes(m)} min walk`;
 const homeQuery = () => [S.state.trip.name, S.state.trip.address].filter(Boolean).join(', ');
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const knownClosed = (p) => hoursStatus(p)?.open === false;
+const isSzisi = (p) => typeof p.szisi === 'string';
+
+/** Szisi's seal of approval artwork (icons/szisi-seal-*.png). */
+const SEAL = `<img class="seal" src="icons/szisi-seal-192.png" alt="Szisi's seal of approval" width="96" height="96">`;
+const SEAL_SMALL = `<img class="seal-sm" src="icons/szisi-seal-64.png" alt="" width="32" height="32">`;
 
 /** Run a state change and toast any achievement it unlocks (or `fallback`). */
 function withAchievements(change, fallback) {
@@ -150,6 +156,7 @@ const SNOW = [71, 73, 75, 77, 85, 86];
 
 function tipPool() {
   return [
+    ...S.allPlaces().filter((p) => p.szisi).map((p) => ({ text: p.szisi, place: p, szisi: true })),
     ...S.allPlaces().filter((p) => p.tip).map((p) => ({ text: p.tip, place: p })),
     ...GOOD_TO_KNOW.flatMap((sec) => sec.items.map((t) => ({ text: t, icon: sec.icon }))),
   ];
@@ -292,8 +299,8 @@ function renderToday() {
   if (pool.length) {
     const tip = pool[(hashStr(todayIso()) + ui.tipShift) % pool.length];
     $('#todayTip').smartHTML = `<article class="card tip-card">
-        <div class="card-head"><p class="kicker">📖 Local wisdom · r/budapest</p><button class="text-btn" data-action="next-tip">Another</button></div>
-        <p class="tip-text">${tip.place ? `<strong>${esc(tip.place.name)}.</strong> ` : tip.icon ? `<span aria-hidden="true">${tip.icon}</span> ` : ''}${esc(tip.text)}</p>
+        <div class="card-head"><p class="kicker">${tip.szisi ? `${SEAL_SMALL} Szisi says` : '📖 Local wisdom · r/budapest'}</p><button class="text-btn" data-action="next-tip">Another</button></div>
+        <p class="tip-text">${tip.place ? `<strong>${esc(tip.place.name)}.</strong> ` : tip.icon ? `<span aria-hidden="true">${tip.icon}</span> ` : ''}${tip.szisi ? `“${esc(tip.text)}”` : esc(tip.text)}</p>
         ${tip.place ? `<button class="chip" data-open="${esc(tip.place.id)}">${cat(tip.place).emoji} Open ${esc(tip.place.name)}</button>` : ''}
       </article>`;
   }
@@ -412,8 +419,9 @@ function filteredPlaces() {
     if (ui.show === 'saved' && !m.saved) return false;
     if (ui.show === 'todo' && m.visited) return false;
     if (ui.show === 'visited' && !m.visited) return false;
-    if (q && !norm([p.name, p.desc, p.tip, cat(p).label, p.query, m.note].join(' ')).includes(q)) return false;
+    if (q && !norm([p.name, p.desc, p.tip, p.szisi, isSzisi(p) ? 'szisi' : '', cat(p).label, p.query, m.note].join(' ')).includes(q)) return false;
     if (ui.guide && !(p.guide || p.tip)) return false;
+    if (ui.szisi && !isSzisi(p)) return false;
     if (ui.openNow && !hoursStatus(p)?.open) return false;
     if (ui.openLate && !openLate(p)) return false;
     return true;
@@ -423,6 +431,9 @@ function filteredPlaces() {
       .map((p) => [p, distTo(p) ?? Infinity])
       .sort((a, b) => a[1] - b[1])
       .map(([p]) => p);
+  } else {
+    // Szisi's picks first (stable sort keeps the rest in order).
+    list = list.sort((a, b) => isSzisi(b) - isSzisi(a));
   }
   return list;
 }
@@ -438,14 +449,17 @@ function placeCard(p) {
   else if (p.tip) meta.push('r/budapest tip');
   if (p.custom) meta.push('Our find');
   if (!hasCoords(p)) meta.push('No pin');
-  return `<article class="place${m.visited ? ' is-done' : ''}">
+  const sz = isSzisi(p);
+  return `<article class="place${m.visited ? ' is-done' : ''}${sz ? ' is-szisi' : ''}">
     <button class="place-main" data-open="${esc(p.id)}">
       <span class="place-icon" style="--c:${cat(p).color}" aria-hidden="true">${cat(p).emoji}</span>
       <span class="place-body">
+        ${sz ? `<span class="szisi-stamp">${SEAL_SMALL}Szisi approved</span>` : ''}
         <span class="place-name">${esc(p.name)}</span>
         <span class="place-meta">${esc(meta.join(' · '))}</span>
         ${hoursBadge(p)}
-        ${p.desc ? `<span class="place-desc">${esc(p.desc)}</span>` : ''}
+        ${sz && p.szisi ? `<span class="szisi-quote">“${esc(p.szisi)}” <em>Szisi</em></span>` : ''}
+        ${p.desc && !(sz && p.szisi) ? `<span class="place-desc">${esc(p.desc)}</span>` : ''}
       </span>
     </button>
     <button class="heart" data-save="${esc(p.id)}" aria-pressed="${m.saved}" aria-label="${m.saved ? 'Unsave' : 'Save'} ${esc(p.name)}">♥</button>
@@ -468,6 +482,7 @@ function renderExplore() {
   $('#openNow').setAttribute('aria-pressed', String(ui.openNow));
   $('#openLate').setAttribute('aria-pressed', String(ui.openLate));
   $('#guideOnly').setAttribute('aria-pressed', String(ui.guide));
+  $('#szisiOnly').setAttribute('aria-pressed', String(ui.szisi));
 
   const list = filteredPlaces();
   const hoursNote = ui.openNow || ui.openLate ? ' · only places with known hours' : '';
@@ -521,6 +536,18 @@ function renderSheet() {
       <button class="icon-btn" data-close aria-label="Close">✕</button>
     </div>
     ${p.desc ? `<p class="sheet-desc">${esc(p.desc)}</p>` : ''}
+    ${
+      isSzisi(p)
+        ? `<div class="szisi-box">${SEAL}
+            <div class="szisi-body">
+              <p class="kicker">Szisi's seal of approval</p>
+              <p class="szisi-says">${p.szisi ? `“${esc(p.szisi)}”` : 'Approved, no notes needed.'}</p>
+              <p class="fine">Szisi, our local</p>
+              ${(p.szisiNear || []).map(S.placeById).filter(Boolean).map((n) => `<button class="chip" data-open="${esc(n.id)}">${cat(n).emoji} ${esc(n.name)}</button>`).join('')}
+            </div>
+          </div>`
+        : ''
+    }
     ${p.tip ? `<div class="tip-box"><p class="kicker">📖 Local tip · r/budapest guide</p><p>${esc(p.tip)}</p></div>` : ''}
     ${d !== null ? `<p class="fine">📍 ${esc(walkText(d))} from you (as the crow flies, roughly)</p>` : ''}
     ${pinNote ? `<p class="fine">${pinNote}</p>` : ''}
@@ -757,6 +784,7 @@ function roll() {
   let pool = S.allPlaces().filter((p) => !mood.cats || mood.cats.includes(p.cat));
   if ($('#skipVisited').checked) pool = pool.filter((p) => !S.mark(p.id).visited);
   if ($('#skipClosed').checked) pool = pool.filter((p) => !knownClosed(p));
+  if ($('#onlySzisi').checked) pool = pool.filter(isSzisi);
   if ($('#preferNear').checked) {
     if (!ui.me) {
       locate();
@@ -1229,6 +1257,11 @@ $('#openNow').addEventListener('click', () => {
 $('#guideOnly').addEventListener('click', () => {
   ui.guide = !ui.guide;
   renderExplore();
+});
+$('#szisiOnly').addEventListener('click', () => {
+  ui.szisi = !ui.szisi;
+  renderExplore();
+  if (ui.szisi) exploreMap?.fit({ includeHome: false });
 });
 $('#openLate').addEventListener('click', () => {
   ui.openLate = !ui.openLate;

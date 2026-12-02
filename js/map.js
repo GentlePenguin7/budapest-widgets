@@ -12,9 +12,9 @@ const pinIcon = (p, label) => {
   const c = CATEGORIES[p.cat] || CATEGORIES.food;
   return L.divIcon({
     className: 'pin-wrap',
-    html: `<span class="pin${p.approx ? ' approx' : ''}" style="--c:${c.color}">${label ? `<b>${esc(label)}</b>` : c.emoji}</span>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
+    html: `<span class="pin${p.approx ? ' approx' : ''}${typeof p.szisi === 'string' ? ' szisi' : ''}" style="--c:${c.color}">${label ? `<b>${esc(label)}</b>` : c.emoji}${typeof p.szisi === 'string' ? '<img class="pin-seal" src="icons/szisi-seal-64.png" alt="">' : ''}</span>`,
+    iconSize: typeof p.szisi === 'string' ? [36, 36] : [30, 30],
+    iconAnchor: typeof p.szisi === 'string' ? [18, 18] : [15, 15],
   });
 };
 const homeIcon = () => L.divIcon({ className: 'pin-wrap', html: '<span class="pin home">🏠</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
@@ -63,7 +63,12 @@ export function createMap(el) {
       places.filter(hasCoords).forEach((p, i) => {
         const icon = pinIcon(p, numbered ? String(places.indexOf(p) + 1) : '');
         icon.options.html = icon.options.html.replace('style="', `style="animation-delay:${Math.min(i, 40) * 18}ms;`);
-        const m = L.marker([p.lat, p.lon], { icon, title: p.name, riseOnHover: true });
+        const m = L.marker([p.lat, p.lon], {
+          icon,
+          title: typeof p.szisi === 'string' ? `${p.name} · Szisi approved` : p.name,
+          riseOnHover: true,
+          zIndexOffset: typeof p.szisi === 'string' ? 400 : 0,
+        });
         m.on('click', () => onClick(p.id));
         m.addTo(placeLayer);
         pts.push([p.lat, p.lon]);

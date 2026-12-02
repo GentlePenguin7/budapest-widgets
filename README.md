@@ -6,6 +6,7 @@ A small offline-friendly trip app for two friends in Budapest (10–13 Dec 2026)
 
 - **Today**: countdown or "Day 2 of 4", the trip days drawn as tram stops with the forecast, daylight left, rain warning with indoor ideas, home base with "Take me home", and today's plan.
 - **Explore**: 97 places on a map and in a list, with category filters, search, ♥ saved, done/to-do, nearest first, **Open now / Open late** (from OpenStreetMap hours) and **r/budapest picks**. Places from the r/budapest guide carry a local-tip box.
+- **Szisi's seal of approval**: 14 places recommended by Szisi, our local friend. They sort first in Explore, carry her comment on the card, get a gold-ringed ★ pin on the map, a seal in the place sheet, a ★ filter, a Surprise-me option, quotes in the daily tip and an achievement.
 - **Plan**: one day per trip date with a numbered map, reorderable stops, notes and a "Walk it" Google Maps route.
 - **Kit**: Surprise me (by mood, skips closed places, optionally within walking distance), drinks tally per person, survival-Hungarian phrasebook with 🔊, **Good to know** (money, transport, food, etiquette, safety, December specifics and an Avoid list from the r/budapest guide), forint ⇄ euro converter, 50/50 expense split.
 - **⇄ Sync**: send your plan, marks, expenses and drinks to your friend as a link. It merges on their phone. No server involved.

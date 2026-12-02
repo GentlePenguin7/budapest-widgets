@@ -55,6 +55,7 @@ export const PHRASE_GROUPS = [
       { hu: 'Unicum', say: 'OO-nee-koom', en: 'The bitter herbal liqueur in the round bottle.' },
       { hu: 'kürtőskalács', say: 'KEWR-tuhsh-ko-lahch', en: 'Chimney cake. Sweet spiral of dough.' },
       { hu: 'csapolt sör', say: 'CHAH-polt shur', en: 'Draught beer.' },
+      { hu: 'tojásos galuska tarjával', say: 'TOH-yah-shosh GO-loosh-ko TOR-yah-vol', en: "Egg dumplings with pork neck. Szisi's personal favourite (order it at Parasztkonyha)." },
     ],
   },
 ];

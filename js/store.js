@@ -225,6 +225,7 @@ export const ACHIEVEMENTS = [
   { key: 'cultured', emoji: '🏛️', title: 'Accidentally Cultured', how: 'See a landmark', cats: ['culture'] },
   { key: 'langos', emoji: '🫓', title: 'Lángos Legend', how: 'Eat a lángos', ids: ['18'] },
   { key: 'explorer', emoji: '🧭', title: 'Lost on Purpose', how: 'Visit 10 places', count: 10 },
+  { key: 'szisi', emoji: '★', title: 'Szisi Would Be Proud', how: "Visit 5 of Szisi's picks", szisi: 5 },
   { key: 'palinka', emoji: '🥃', title: 'Pálinka Baptism', how: 'Log your first pálinka', drink: 'palinka', drinks: 1 },
   { key: 'hydrated', emoji: '💧', title: 'Responsible Adult', how: 'Log 6 waters between you', drink: 'water', drinks: 6 },
 ];
@@ -236,6 +237,7 @@ export function achievementStatus(a) {
     (a.cats && visited.some((p) => a.cats.includes(p.cat))) ||
     (a.ids && visited.some((p) => a.ids.includes(String(p.id)))) ||
     (a.count && visited.length >= a.count) ||
+    (a.szisi && visited.filter((p) => typeof p.szisi === 'string').length >= a.szisi) ||
     (a.drink && state.drinks.filter((d) => d.k === a.drink).length >= a.drinks);
   if (auto) return 'auto';
   return state.ach[a.key] ? 'manual' : '';

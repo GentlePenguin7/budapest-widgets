@@ -1,5 +1,6 @@
 // Public venue data only. Never put private trip details in this file (the repo is public).
 // Coordinates checked against OpenStreetMap on 2026-11-29. `approx: true` = street-level or square-level pin.
+// `szisi` = recommended by Szisi, our local friend ("" = approved without comment).
 // `guide: true` / `tip` = from r/budapest's "unnecessarily long guide to Budapest" (read 2026-11-29).
 // `hours` = OpenStreetMap opening_hours (fetched 2026-11-29, may be out of date). `outdoor: true` = no roof.
 
@@ -31,6 +32,7 @@ export const PLACES = [
     "lat": 47.492812,
     "lon": 19.060383,
     "desc": "Eclectic ruin bar with vintage decor.",
+    "szisi": "Recommended ruin bar.",
     "hours": "Mo-Fr 12:00-00:00; Sa 14:00-00:00, Su 16:00-00:00",
     "query": "Csendes Létterem, Budapest, Hungary",
     "tip": "A haunt that's still frequented by locals. Dingy, a bit dirty, \"but we love it. Let us keep this one.\""
@@ -42,6 +44,7 @@ export const PLACES = [
     "lat": 47.499344,
     "lon": 19.058694,
     "desc": "Courtyard passage with bars and nightlife.",
+    "szisi": "It's a street with a lot of bars and clubs.",
     "outdoor": true,
     "query": "Gozsdu Udvar, Budapest, Hungary",
     "tip": "Listed as one of the must-see ruin-bar spots in the inner city."
@@ -53,6 +56,7 @@ export const PLACES = [
     "lat": 47.4969,
     "lon": 19.0633,
     "desc": "Iconic ruin bar for an evening drink.",
+    "szisi": "Ruin bar - cool place to have pre-drinks.",
     "hours": "Mo-Fr 15:00-04:00; Sa 12:00-04:00; Su 09:00-04:00",
     "query": "Szimpla Kert, Budapest, Hungary",
     "tip": "Crowded, pricey and touristy, but you'll go anyway. Wait in line, have one craft beer at LABoR upstairs, look around, leave. For a calm visit, go to the farmers' market on weekend mornings."
@@ -64,6 +68,7 @@ export const PLACES = [
     "lat": 47.49868,
     "lon": 19.07046,
     "desc": "Ornate historic coffee house. Check reservations.",
+    "szisi": "Very very pretty - try to make a reservation in advance, otherwise u have to wait a lot in a queue. (It's expensive but a very cool way to have a fancy coffee.)",
     "hours": "Mo-Su 08:00-24:00",
     "query": "New York Café, Budapest, Hungary"
   },
@@ -74,6 +79,7 @@ export const PLACES = [
     "lat": 47.499522,
     "lon": 19.051384,
     "desc": "Traditional Hungarian cuisine.",
+    "szisi": "Traditional food, very typical Hungarian decoration - I would recommend to eat here: tojásos galuska tarjával - it's my personal favorite.",
     "hours": "Mo-Th 17:00-23:00; Fr-Su 12:00-23:00",
     "query": "Parasztkonyha, Október 6. utca 3, Budapest, Hungary"
   },
@@ -84,6 +90,7 @@ export const PLACES = [
     "lat": 47.487595,
     "lon": 19.058202,
     "desc": "Rustic pub serving Hungarian food.",
+    "szisi": "Traditional Hungarian food. (I believe they don't do reservations - the portions are big - so think that 1 dish can be shared between 2 easily.)",
     "hours": "Mo-Su 12:00-01:00",
     "query": "For Sale Pub, Vámház körút 2, Budapest, Hungary",
     "tip": "Aimed squarely at tourists and there's often a line, but the gulyás for two is great and the interior is very photogenic."
@@ -95,6 +102,7 @@ export const PLACES = [
     "lat": 47.50051,
     "lon": 19.05349,
     "desc": "Historic basilica in central Pest.",
+    "szisi": "Xmas market in front.",
     "query": "St. Stephen’s Basilica (Szent István-bazilika), Budapest, Hungary",
     "tip": "With the Dohány Street Synagogue, the guide's pick for religious landmarks."
   },
@@ -105,6 +113,7 @@ export const PLACES = [
     "lat": 47.48907,
     "lon": 19.04791,
     "desc": "Thermal bathing on the Buda side.",
+    "szisi": "",
     "hours": "Su-Th 06:00-20:00, Fr,Sa 06:00-03:00",
     "query": "Rudas Thermal Bath (Rudas Gyógyfürdő), Budapest, Hungary",
     "tip": "Second-best bath while Gellért is closed. Tue women only, Wed men only. Turkish bath: separate times for men and women on Mon, Thu and Fri 6:00–11:00, co-ed after 11:00 and all weekend. Rooftop hot tub with a river view."
@@ -116,6 +125,7 @@ export const PLACES = [
     "lat": 47.5187,
     "lon": 19.08203,
     "desc": "Large thermal bath complex in City Park.",
+    "szisi": "",
     "hours": "Mo-Th 07:00-20:00; Fr 07:00-22:00; Sa,Su 08:00-20:00",
     "query": "Széchenyi Thermal Bath (Széchenyi Gyógyfürdő), Budapest, Hungary",
     "tip": "Largest bath and the favourite with foreigners. Skip the 'Sparty' nights: wildly overpriced and aimed only at visitors."
@@ -127,6 +137,11 @@ export const PLACES = [
     "lat": 47.51501,
     "lon": 19.08035,
     "desc": "Outdoor ice rink; check seasonal opening.",
+    "szisi": "Around this u have Heroes' Square, Vajdahunyad Castle, and around the castle 100% there will be a Xmas market.",
+    "szisiNear": [
+      15,
+      16
+    ],
     "hours": "Mo-Fr 09:00-13:00,17:00-21:00; Sa 10:00-14:00,16:00-21:00; Su 10:00-14:00,16:00-20:00",
     "outdoor": true,
     "query": "City Park Ice Rink (Városligeti Műjégpálya), Budapest, Hungary",
@@ -139,6 +154,7 @@ export const PLACES = [
     "lat": 47.5004,
     "lon": 19.0486,
     "desc": "Nightclub in central Pest.",
+    "szisi": "Nightclub.",
     "hours": "Tu-Sa 23:00-05:00",
     "query": "Ötkert, Budapest, Hungary",
     "tip": "Listed under mainstream clubs."
@@ -150,6 +166,7 @@ export const PLACES = [
     "lat": 47.5121,
     "lon": 19.0504,
     "desc": "Multi-room nightlife venue.",
+    "szisi": "Nightclub.",
     "hours": "Mo-Sa 17:00-05:00",
     "query": "Morrison’s 2, Budapest, Hungary"
   },
@@ -160,6 +177,7 @@ export const PLACES = [
     "lat": 47.5006,
     "lon": 19.0655,
     "desc": "Large nightlife complex with multiple rooms.",
+    "szisi": "Nightclub.",
     "hours": "Mo-Su 16:00-06:00",
     "query": "Instant-Fogas Complex, Budapest, Hungary",
     "tip": "18 bars, 6 dance floors and 2 gardens in condemned buildings. Staff are nice, but bouncers are on a hair trigger."
@@ -171,6 +189,7 @@ export const PLACES = [
     "lat": 47.49337,
     "lon": 19.05478,
     "desc": "Historic passage and elegant cafe setting.",
+    "szisi": "Less popular than New York Café - but super pretty.",
     "query": "Párisi Udvar Hotel Budapest, Budapest, Hungary"
   },
   {

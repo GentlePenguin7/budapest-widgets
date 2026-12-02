@@ -110,6 +110,7 @@
         </div>
       </div>
       <div class="chips wrap filter-row">
+        <button class="chip szisi-chip" id="szisiOnly" aria-pressed="false"><img class="chip-seal" src="icons/szisi-seal-64.png" alt="" width="22" height="22">Szisi's picks</button>
         <button class="chip" id="openNow" aria-pressed="false">🟢 Open now</button>
         <button class="chip" id="openLate" aria-pressed="false">🌙 Open late</button>
         <button class="chip" id="sortNear" aria-pressed="false">📍 Nearest first</button>
@@ -160,6 +161,7 @@
         <div class="chips wrap" id="moodChips" aria-label="Mood"></div>
         <label class="check"><input type="checkbox" id="skipVisited" checked> Skip places we've done</label>
         <label class="check"><input type="checkbox" id="skipClosed" checked> Skip places that are closed right now</label>
+        <label class="check"><input type="checkbox" id="onlySzisi"> Only Szisi's picks <img class="chip-seal" src="icons/szisi-seal-64.png" alt="" width="22" height="22"></label>
         <label class="check"><input type="checkbox" id="preferNear"> Within walking distance (uses location)</label>
         <div id="surpriseResult" class="surprise-result" aria-live="polite"><span class="big-emoji" aria-hidden="true">🎲</span><p>Where to next?</p></div>
         <button class="btn primary wide" id="roll">Roll the dice</button>

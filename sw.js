@@ -3,7 +3,7 @@
 // - Fonts and map tiles you've already looked at: cache first, kept for offline.
 // Bump VERSION whenever you deploy changes to the app files.
 
-const VERSION = 'v3.3.0';
+const VERSION = 'v3.5.0';
 const APP = `bbd-app-${VERSION}`;
 const RUNTIME = 'bbd-runtime';
 const MAX_RUNTIME = 600; // tiles + font files
@@ -30,6 +30,8 @@ const SHELL = [
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/szisi-seal-64.png',
+  './icons/szisi-seal-192.png',
 ];
 
 self.addEventListener('install', (event) => {
